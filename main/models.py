@@ -218,3 +218,12 @@ class SingleImage(models.Model):
 
     def __str__(self):
         return 'SingleImage'
+
+class Singlef(models.Model):
+    name = models.CharField(max_length=50)
+    email = models.EmailField()
+    review = models.TextField(null=True, blank=True)
+    submitted_at = models.DateTimeField(default=timezone.localtime)
+
+    def __str__(self):
+        return 'Singleimgf'

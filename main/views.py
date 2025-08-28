@@ -1,5 +1,5 @@
 from django.shortcuts import render,redirect
-from .models import Subscribe,Order,Contact,Bestsellerimage,Indeximage,Shopimage,SingleImage
+from .models import Subscribe,Order,Contact,Bestsellerimage,Indeximage,Shopimage,SingleImage,Singlef
 # Create your views here.
 
 def index(request):
@@ -100,6 +100,16 @@ def shop(request):
     
 def single(request):
     Singleset = SingleImage.objects.first()
+    if request.method == 'POST':
+        name = request.POST.get('name')
+        email = request.POST.get('email')
+        review = request.POST.get('review')
+        Singlef.objects.create(
+            name=name,
+            email=email,
+            review=review,
+        )
+        return render(request, 'sucess3.html')
     return render(request, 'single.html',{
         'Singleset': Singleset,
     })

@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Subscribe,Order,Contact,Bestsellerimage,Indeximage,Shopimage,SingleImage
+from .models import Subscribe,Order,Contact,Bestsellerimage,Indeximage,Shopimage,SingleImage,Singlef
 # Register your models here.
 
 class SubscribeAdmin(admin.ModelAdmin):
@@ -14,6 +14,11 @@ class ContactAdmin(admin.ModelAdmin):
     list_display = ['name','email','mobile','project','subject','message','sent_at']
     readonly_fields = ['name','email','mobile','project','subject','message','sent_at']
 
+class SinglefAdmin(admin.ModelAdmin):
+    list_display = ['name','email','review','submitted_at']
+    readonly_fields = ['name','email','review','submitted_at']
+
+
 admin.site.register(Subscribe, SubscribeAdmin)
 admin.site.register(Order,OrderAdmin)
 admin.site.register(Contact, ContactAdmin)
@@ -21,3 +26,4 @@ admin.site.register(Bestsellerimage)
 admin.site.register(Indeximage)
 admin.site.register(Shopimage)
 admin.site.register(SingleImage)
+admin.site.register(Singlef, SinglefAdmin)
